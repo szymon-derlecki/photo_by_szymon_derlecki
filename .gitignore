@@ -1,0 +1,11 @@
+# Original template and local backups (not needed on the live site)
+html5up-forty/
+images_backup/
+index_backup.html
+assets/css/main.blue-backup.css
+
+# System files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

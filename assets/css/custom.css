@@ -1,0 +1,62 @@
+
+/* =========================================
+   Szymon Derlecki | Photography
+   Custom styles for Forty
+   ========================================= */
+
+/* Main banner */
+#banner.major {
+    background-image: url("../../images/covers/hero.jpg");
+    /* F-16 sits left of center and low in the frame:
+       shift focus so the whole jet (tail to wheels) stays visible.
+       !important overrides the template's parallax JS (main.js),
+       which otherwise pins the image to the top as "center 0px". */
+    background-position: 38% 78% !important;
+    background-size: cover;
+    background-attachment: scroll;
+}
+
+/* Banner dark overlay */
+#banner.major:after {
+    background-color: #000000;
+    opacity: 0.35;
+}
+
+/* Banner text readability */
+#banner .inner {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Equal gallery tile widths */
+#one.tiles article {
+    width: 50% !important;
+}
+
+/* Gallery tile overlay */
+#one.tiles article:before {
+    background-color: #000000;
+    opacity: 0.25;
+}
+
+/* Remove additional blue overlay */
+#one.tiles article:after {
+    background-color: transparent;
+}
+
+/* Show natural photo colors on hover */
+#one.tiles article:hover:before {
+    opacity: 0;
+}
+
+/* Gallery text readability */
+#one.tiles article header {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+/* Mobile layout */
+@media screen and (max-width: 736px) {
+    #one.tiles article {
+        width: 100% !important;
+        height: 20em;
+    }
+}
