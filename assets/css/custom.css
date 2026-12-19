@@ -72,7 +72,7 @@
 
 /* People cover (square photo): keep the face in the wide crop */
 #one.tiles article.tile-people {
-    background-position: center 40%;
+    background-position: center 35%;
 }
 
 /* Soft gradient behind the title instead of a flat tint */
