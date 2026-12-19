@@ -57,6 +57,11 @@
     /* Title in the bottom-left corner */
     align-items: flex-end;
     padding: 2em 2.5em;
+    /* Photo-friendly 3:2 tiles instead of the template's fixed heights */
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 3 / 2;
 }
 
 /* A lone last tile (odd count) spans the full row.
@@ -70,9 +75,9 @@
     background-position: center 62%;
 }
 
-/* People cover (square photo): keep the face in the wide crop */
+/* People cover: pre-cropped to 3:2 so head and hands both fit */
 #one.tiles article.tile-people {
-    background-position: center 35%;
+    background-position: center center;
 }
 
 /* Soft gradient behind the title instead of a flat tint */
