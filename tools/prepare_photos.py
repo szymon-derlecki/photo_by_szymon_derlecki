@@ -1,7 +1,10 @@
 """Prepare photos for the website: resize, watermark, copyright EXIF, thumbnail.
 
 Usage (from the project folder):
-    python tools/prepare_photos.py <output_folder> <photo> [<photo> ...]
+    python tools/prepare_photos.py [--fit] <output_folder> <photo> [<photo> ...]
+
+--fit: for the grid thumbnail, extend the sky above/below instead of cutting
+       the sides (use when the aircraft fills the whole width of a 16:9 shot).
 
 Example:
     python tools/prepare_photos.py images/aviation/airshows originals/aviation/*.JPG
@@ -53,6 +56,30 @@ def crop_3x2(im):
     return im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
 
 
+def fit_3x2(im):
+    """Pad a wide image to 3:2 by stretching and blurring its top/bottom edges.
+    Looks natural on plain sky; for other backgrounds use the default crop."""
+    w, h = im.size
+    if w / h <= 1.5:
+        return crop_3x2(im)
+    nh = round(w / 1.5)
+    pad = (nh - h) // 2
+    band = 30
+    out = Image.new("RGB", (w, nh))
+    top = im.crop((0, 0, w, band)).resize((w, pad + band), Image.BICUBIC)
+    bot = im.crop((0, h - band, w, h)).resize((w, nh - h - pad + band), Image.BICUBIC)
+    out.paste(top.filter(ImageFilter.GaussianBlur(18)), (0, 0))
+    out.paste(bot.filter(ImageFilter.GaussianBlur(18)), (0, pad + h - band))
+    mask = Image.new("L", (w, h), 255)
+    d = ImageDraw.Draw(mask)
+    for i in range(band):
+        v = int(255 * i / band)
+        d.line((0, i, w, i), fill=v)
+        d.line((0, h - 1 - i, w, h - 1 - i), fill=v)
+    out.paste(im, (0, pad), mask)
+    return out
+
+
 def exif():
     ex = Image.Exif()
     ex[0x013B] = "Szymon Derlecki"                              # Artist
@@ -64,7 +91,11 @@ def main():
     if len(sys.argv) < 3:
         print(__doc__)
         sys.exit(1)
-    out_dir, files = sys.argv[1], sys.argv[2:]
+    args = sys.argv[1:]
+    fit = "--fit" in args
+    args = [a for a in args if a != "--fit"]
+    out_dir, files = args[0], args[1:]
+    shape = fit_3x2 if fit else crop_3x2
     os.makedirs(out_dir, exist_ok=True)
     for path in files:
         name = os.path.splitext(os.path.basename(path))[0].lower().replace("_", "-")
@@ -73,7 +104,7 @@ def main():
         full = watermark(im)
         full.save(os.path.join(out_dir, name + ".jpg"),
                   quality=90, optimize=True, progressive=True, exif=exif())
-        thumb = watermark(crop_3x2(im).resize(
+        thumb = watermark(shape(im).resize(
             (MAX_THUMB, round(MAX_THUMB * 2 / 3)), Image.LANCZOS))
         thumb.save(os.path.join(out_dir, name + "-thumb.jpg"),
                    quality=85, optimize=True, progressive=True, exif=exif())
