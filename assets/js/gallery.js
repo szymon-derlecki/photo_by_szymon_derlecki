@@ -53,3 +53,17 @@
         else if (e.key === 'ArrowRight') show(current + 1);
     });
 })();
+
+/* Light copy protection: no right-click "Save image", no drag-to-desktop.
+   (Determined users can still screenshot; watermark covers that.) */
+(function () {
+    function isPhoto(el) {
+        return el && el.closest && el.closest('.photo-grid, .lightbox');
+    }
+    document.addEventListener('contextmenu', function (e) {
+        if (isPhoto(e.target)) e.preventDefault();
+    });
+    document.addEventListener('dragstart', function (e) {
+        if (isPhoto(e.target)) e.preventDefault();
+    });
+})();

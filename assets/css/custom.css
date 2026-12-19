@@ -342,3 +342,12 @@
 .lightbox .lb-close { top: 0.3em; right: 0.4em; }
 .lightbox .lb-prev  { left: 0.2em; top: 50%; transform: translateY(-50%); }
 .lightbox .lb-next  { right: 0.2em; top: 50%; transform: translateY(-50%); }
+
+/* No long-press "Save image" on phones, no selection/drag */
+.photo-grid img,
+.lightbox img {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
