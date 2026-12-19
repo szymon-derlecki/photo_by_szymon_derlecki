@@ -32,6 +32,17 @@
     width: 50% !important;
 }
 
+/* A lone last tile (odd count) spans the full row.
+   Once a 4th category (People) is added, it drops back to 50%. */
+#one.tiles article:last-child:nth-child(odd) {
+    width: 100% !important;
+}
+
+/* Travel cover: keep the car and tree in frame on the wide tile */
+#one.tiles article.tile-travel {
+    background-position: center 62%;
+}
+
 /* Gallery tile overlay */
 #one.tiles article:before {
     background-color: #000000;
