@@ -193,3 +193,36 @@
         padding-bottom: 2em;
     }
 }
+
+/* ---------- Header menu button ---------- */
+/* Solid white box mirroring the boxed logo on the left:
+   readable on any part of the photo, including the sun. */
+#header nav a[href="#menu"] {
+    height: auto;
+    line-height: 1.65em;
+    align-self: center;
+    margin-right: 1.5em;
+    padding: 0 2.4em 0 0.6em !important;
+    background-color: #ffffff;
+    color: #242943;
+    font-size: 0.8em;
+    letter-spacing: 0.25em;
+    transition: background-color 0.2s ease;
+}
+
+#header nav a[href="#menu"]:before {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='22' viewBox='0 0 16 22'%3E%3Cg stroke='%23242943' stroke-width='2'%3E%3Cline x1='0' y1='6' x2='16' y2='6'/%3E%3Cline x1='0' y1='11' x2='16' y2='11'/%3E%3Cline x1='0' y1='16' x2='16' y2='16'/%3E%3C/g%3E%3C/svg%3E") !important;
+    background-size: 16px 22px;
+    right: 0.6em !important;
+    width: 16px;
+}
+
+/* Template's accent-coloured hover icon not needed */
+#header nav a[href="#menu"]:after {
+    display: none;
+}
+
+#header nav a[href="#menu"]:hover {
+    background-color: #9bf1ff;
+    color: #242943 !important;
+}
