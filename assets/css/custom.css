@@ -70,6 +70,11 @@
     background-position: center 62%;
 }
 
+/* People cover (square photo): keep the face in the wide crop */
+#one.tiles article.tile-people {
+    background-position: center 40%;
+}
+
 /* Soft gradient behind the title instead of a flat tint */
 #one.tiles article:before {
     background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 40%);
