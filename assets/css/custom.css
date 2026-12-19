@@ -215,3 +215,130 @@
     color: #000000 !important;
     opacity: 0.6;
 }
+
+/* ---------- Gallery pages (wildlife.html etc.) ---------- */
+
+.gallery-page > .inner {
+    padding-top: 3em;
+    padding-bottom: 4em;
+}
+
+.gallery-page-header {
+    margin-bottom: 3em;
+}
+
+.gallery-page-header h1 {
+    font-size: 2.75em;
+    margin: 0.3em 0 0.2em 0;
+}
+
+.gallery-page-header p {
+    margin: 0;
+    opacity: 0.75;
+}
+
+.back-link {
+    border-bottom: 0;
+    font-size: 0.8em;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.back-link:hover {
+    opacity: 1;
+}
+
+.series + .series {
+    margin-top: 4em;
+}
+
+.series h2 {
+    font-size: 1.5em;
+    margin-bottom: 1em;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75em;
+}
+
+.photo-grid .photo {
+    display: block;
+    border: 0;
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    background: #1e2236;
+}
+
+.photo-grid .photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease, opacity 0.3s ease;
+}
+
+.photo-grid .photo:hover img {
+    transform: scale(1.03);
+}
+
+@media screen and (max-width: 980px) {
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 736px) {
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+    .gallery-page-header h1 {
+        font-size: 2em;
+    }
+}
+
+/* Lightbox */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 12, 20, 0.95);
+}
+
+.lightbox.is-open {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 92vw;
+    max-height: 88vh;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox button {
+    position: absolute;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    color: #ffffff;
+    font-size: 3em;
+    line-height: 1;
+    height: auto;
+    padding: 0.2em 0.4em;
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+.lightbox button:hover {
+    opacity: 1;
+    background: none !important;
+}
+
+.lightbox .lb-close { top: 0.3em; right: 0.4em; }
+.lightbox .lb-prev  { left: 0.2em; top: 50%; transform: translateY(-50%); }
+.lightbox .lb-next  { right: 0.2em; top: 50%; transform: translateY(-50%); }
