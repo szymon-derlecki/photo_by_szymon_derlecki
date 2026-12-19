@@ -178,7 +178,7 @@
 @media screen and (max-width: 736px) {
     #one.tiles article {
         width: 100% !important;
-        height: 20em;
+        height: auto; /* keep 3:2 on phones too, no side crop */
         padding: 1.5em;
     }
 
